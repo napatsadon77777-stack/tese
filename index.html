@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เวทีสุ่มชื่อ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0607; --panel:#150c0d; --gold:#c9a24a; --gold-soft:#8a6d2f; --gold-dim:#5a4720;
+    --velvet:#8e1426; --velvet-dk:#4a0710; --velvet-lt:#b8263b;
+    --paper:#efe9dd; --ink:#1b1613; --muted:#a69a87; --text:#eae2d3; --danger:#d2465c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Sarabun",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+  .display{font-family:"Chonburi",serif;font-weight:400;letter-spacing:.01em}
+
+  /* ---------- Stage ---------- */
+  .stage{position:relative;border-top:4px solid var(--gold);background:radial-gradient(ellipse at 50% 0%,#3a2414 0%,#140b0a 45%,#0a0505 100%);overflow:hidden}
+  .valance{position:relative;z-index:3;background:linear-gradient(180deg,#a51a2e 0%,var(--velvet) 55%,#6d0d1c 100%);padding:18px 22px 22px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .valance h1{margin:0;font-size:clamp(22px,5.4vw,30px);color:#f3dfb1;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+  .valance .status{font-size:clamp(13px,3.4vw,16px);color:#e9c98a}
+  .scallop{position:relative;z-index:3;height:22px;margin-top:-1px;
+    background:
+      radial-gradient(circle at 50% 0,#6d0d1c 0 13px,var(--gold) 13px 16px,transparent 16.5px) 0 0/34px 22px repeat-x;}
+  .curtain{position:absolute;top:0;bottom:0;width:13%;z-index:2;
+    background:repeating-linear-gradient(90deg,var(--velvet-dk) 0 6px,var(--velvet) 10px 18px,var(--velvet-lt) 22px,var(--velvet) 26px 32px,var(--velvet-dk) 38px);
+    box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
+  .curtain.l{left:0;border-bottom-right-radius:60% 12%}
+  .curtain.r{right:0;border-bottom-left-radius:60% 12%}
+  .curtain::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 80%,rgba(0,0,0,.5))}
+  .spot{position:absolute;left:50%;top:0;width:70%;height:75%;transform:translateX(-50%);z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%,rgba(255,214,150,.13),transparent 70%)}
+  .stage-inner{position:relative;z-index:2;margin:0 13%;padding:22px 0 0}
+
+  .placard-frame{border:1.5px solid var(--gold-soft);padding:8px;background:#0c0707;margin:0 6px}
+  .placard{background:var(--paper);color:var(--ink);border:5px solid var(--gold);box-shadow:inset 0 0 0 1px #b38d3a,0 10px 30px rgba(0,0,0,.6);padding:20px clamp(16px,6%,40px) 16px}
+  .placard .meta{display:flex;justify-content:space-between;gap:10px;font-size:clamp(12px,3.2vw,15px);color:#3e362e;padding-bottom:12px;border-bottom:1.5px solid #a9a296;font-variant-numeric:tabular-nums}
+  .placard .name{font-family:"Chonburi",serif;font-size:clamp(28px,8vw,48px);line-height:1.3;margin:26px 0 22px;min-height:1.3em;word-break:break-word}
+  .placard .name.empty{color:#9a9184;font-size:clamp(20px,5.5vw,30px)}
+  .placard .foot{font-size:clamp(12px,3.2vw,15px);color:#6b6257;padding-top:12px;border-top:1.5px solid #a9a296}
+  .placard.flash{animation:flash .22s ease-out}
+  @keyframes flash{0%{box-shadow:inset 0 0 0 1px #b38d3a,0 0 0 3px #f6d98c,0 10px 30px rgba(0,0,0,.6)}100%{box-shadow:inset 0 0 0 1px #b38d3a,0 10px 30px rgba(0,0,0,.6)}}
+
+  .controls{padding:22px 6px 26px}
+  .btn-draw{display:block;width:min(100%,380px);font-family:"Sarabun",sans-serif;font-weight:700;font-size:clamp(22px,6vw,30px);color:#fbe7c4;
+    background:linear-gradient(180deg,#b72a3f,#8b1426);border:2px solid var(--gold);padding:14px 20px;cursor:pointer;
+    box-shadow:0 4px 0 #4a0710,0 10px 20px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .btn-draw:active{transform:translateY(2px);box-shadow:0 2px 0 #4a0710}
+  .btn-draw.reset{background:linear-gradient(180deg,#3a2a12,#22170a);color:#f0d38f}
+  .chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:clamp(15px,4vw,18px);cursor:pointer;user-select:none}
+  .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:6px;background:#2a1d10;border:1.5px solid var(--gold);display:grid;place-items:center;margin:0;cursor:pointer}
+  .chk input:checked{background:var(--gold)}
+  .chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+  .remain{color:var(--muted);font-size:clamp(14px,3.8vw,17px);margin-top:6px}
+  .hint{color:var(--muted);font-size:clamp(13px,3.6vw,16px);margin-top:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  kbd{font-family:inherit;font-weight:600;color:var(--text);border:1.5px solid var(--gold-soft);padding:3px 10px;border-radius:3px;background:#120a09}
+  .floor{position:relative;z-index:1;height:100px;border-top:3px solid var(--gold-dim);
+    background:repeating-linear-gradient(90deg,#1e1410 0 120px,#120c09 120px 122px),linear-gradient(180deg,#2a1b12,#0c0705)}
+  .floor{background-blend-mode:multiply}
+
+  /* ---------- Panels ---------- */
+  .panel{margin-top:44px;border:1.5px solid var(--gold-dim);background:var(--panel);padding:24px clamp(16px,4.5%,34px) 26px}
+  .panel h2{margin:0 0 6px;font-size:clamp(20px,5.4vw,28px);color:var(--gold)}
+  .panel .sub{margin:0 0 18px;color:var(--muted);font-size:clamp(13px,3.6vw,16px)}
+  .reg{max-height:min(52vh,420px);overflow-y:auto;border-top:1.5px solid var(--gold-dim);border-bottom:1.5px solid var(--gold-dim);-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  thead th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:500;color:var(--muted);font-size:clamp(13px,3.4vw,15px);padding:14px 10px;border-bottom:1.5px solid var(--gold-dim)}
+  thead th:last-child,td:last-child{text-align:right}
+  td{padding:16px 10px;border-bottom:1px solid #3a2e1a;font-size:clamp(16px,4.4vw,19px)}
+  td.no{font-family:"Chonburi",serif;color:var(--gold);width:22%}
+  td.t{color:#cfc5b4}
+  tr.latest td{background:#2a1d0e}
+  tbody tr:last-child td{border-bottom:none}
+  .empty-row td{color:var(--muted);text-align:center!important;padding:28px 10px}
+  .row-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .btn{font-family:inherit;font-weight:700;font-size:clamp(15px,4vw,18px);padding:12px 18px;background:transparent;color:var(--text);border:1.5px solid var(--gold);cursor:pointer;touch-action:manipulation}
+  .btn.danger{border-color:var(--danger);color:#f3a3b0}
+  .btn.confirm{background:var(--danger);color:#fff}
+  .btn:disabled{opacity:.4;cursor:default}
+  textarea{width:100%;min-height:260px;resize:vertical;background:#0e0807;color:var(--text);border:1.5px solid var(--gold-soft);padding:16px 18px;font-family:inherit;font-size:clamp(16px,4.4vw,19px);line-height:1.75;outline:none}
+  textarea:focus{border-color:var(--gold)}
+  .count{margin-top:10px;color:var(--muted);font-size:clamp(13px,3.6vw,16px)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:420px){ .curtain{width:11%} .stage-inner{margin:0 11%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="stage" aria-label="เวที">
+    <div class="valance">
+      <h1 class="display">เวทีสุ่มชื่อ</h1>
+      <div class="status">ม่านเปิดแล้ว · สุ่มทีละคน</div>
+    </div>
+    <div class="scallop"></div>
+    <div class="curtain l"></div><div class="curtain r"></div><div class="spot"></div>
+
+    <div class="stage-inner">
+      <div class="placard-frame">
+        <div class="placard" id="placard">
+          <div class="meta"><span id="regNo">เลขทะเบียน ----</span><span id="drawTime">ยังไม่ได้สุ่ม</span></div>
+          <div class="name empty" id="name" aria-live="polite">รอผู้ขึ้นเวที</div>
+          <div class="foot" id="foot">กดปุ่มด้านล่างเพื่อเปิดตัว</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-draw" id="drawBtn" type="button">สุ่มชื่อ</button>
+        <label class="chk"><input type="checkbox" id="noRepeat" checked> ไม่สุ่มซ้ำคนที่ออกไปแล้ว</label>
+        <div class="remain" id="remain"></div>
+        <div class="hint">กด <kbd>Space</kbd> หรือ <kbd>Enter</kbd> เพื่อสุ่มได้ทันที</div>
+      </div>
+    </div>
+    <div class="floor"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="display">ทะเบียนพิพิธภัณฑ์</h2>
+    <p class="sub">คนล่าสุดอยู่บนสุด ตัวเลขคือลำดับการสุ่มจริง</p>
+    <div class="reg" id="reg">
+      <table>
+        <thead><tr><th>ลำดับที่</th><th>ชื่อ</th><th>เวลาที่สุ่มได้</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="row-btns">
+      <button class="btn" id="copyBtn" type="button">คัดลอกรายชื่อ</button>
+      <button class="btn danger" id="clearBtn" type="button">ล้างประวัติ เริ่มรอบใหม่</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="display">หลังเวที</h2>
+    <p class="sub">หนึ่งบรรทัดต่อหนึ่งคน ตอนนี้เป็นชื่อตัวอย่าง แก้ได้เลย</p>
+    <label class="sr" for="names">รายชื่อ</label>
+    <textarea id="names" spellcheck="false"></textarea>
+    <div class="count" id="count"></div>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  const SAMPLE = ["อรุณี สว่างวงศ์","ธนากร พิมพ์ทอง","กัญญา ศรีสุข","วีระพงษ์ จันทร์เพ็ญ","นภัสวรรณ ดีงาม","ปรเมศวร์ ทองคำ","ชลธิชา บุญมา","พิชัย รัตนโชติ","สดารัตน์ เพชรแก้ว","ณัฐวุฒิ แสงทอง"];
+  const K = {names:"stageDraw.names", hist:"stageDraw.history", round:"stageDraw.round", nr:"stageDraw.noRepeat"};
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+
+  const $ = id => document.getElementById(id);
+  const els = { placard:$("placard"), regNo:$("regNo"), time:$("drawTime"), name:$("name"), foot:$("foot"),
+    draw:$("drawBtn"), nr:$("noRepeat"), remain:$("remain"), tbody:$("tbody"), reg:$("reg"),
+    copy:$("copyBtn"), clear:$("clearBtn"), names:$("names"), count:$("count") };
+
+  let history = store.get(K.hist, []);          // [{n, name, t}]
+  let round = new Set(store.get(K.round, []));  // names drawn this round
+  els.names.value = store.get(K.names, SAMPLE.join("\n"));
+  els.nr.checked = store.get(K.nr, true);
+
+  const roster = () => [...new Set(els.names.value.split("\n").map(s => s.trim()).filter(Boolean))];
+  const pad = n => String(n).padStart(4, "0");
+  const clock = d => d.toLocaleTimeString("th-TH", {hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false});
+  const rand = max => { try{ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % max; }catch(e){ return Math.floor(Math.random()*max); } };
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  function pool(){
+    const all = roster();
+    return els.nr.checked ? all.filter(n => !round.has(n)) : all;
+  }
+  function exhausted(){ return els.nr.checked && roster().length > 0 && pool().length === 0; }
+
+  function renderControls(){
+    const all = roster();
+    if (els.nr.checked){
+      const left = all.filter(n => !round.has(n)).length;
+      els.remain.textContent = `เหลือ ${left} จาก ${all.length} คน`;
+    } else {
+      els.remain.textContent = `สุ่มจากทั้งหมด ${all.length} คน (ซ้ำได้)`;
+    }
+    if (all.length === 0){
+      els.draw.textContent = "ใส่รายชื่อหลังเวทีก่อน";
+      els.draw.classList.remove("reset");
+    } else if (exhausted()){
+      els.draw.textContent = "เริ่มรอบใหม่";
+      els.draw.classList.add("reset");
+    } else {
+      els.draw.textContent = "สุ่มชื่อ";
+      els.draw.classList.remove("reset");
+    }
+    els.count.textContent = `ทั้งหมด ${all.length} รายชื่อ · บันทึกในเบราว์เซอร์นี้อัตโนมัติ`;
+    document.title = history.length ? `(${history.length}) เวทีสุ่มชื่อ` : "เวทีสุ่มชื่อ";
+    els.copy.disabled = history.length === 0;
+  }
+
+  function renderPlacard(entry, flash){
+    if (!entry){
+      els.regNo.textContent = "เลขทะเบียน ----";
+      els.time.textContent = "ยังไม่ได้สุ่ม";
+      els.name.textContent = "รอผู้ขึ้นเวที";
+      els.name.classList.add("empty");
+      els.foot.textContent = "กดปุ่มด้านล่างเพื่อเปิดตัว";
+      return;
+    }
+    els.regNo.textContent = `เลขทะเบียน ${pad(entry.n)}`;
+    els.time.textContent = `สุ่มได้เมื่อ ${entry.t}`;
+    els.name.textContent = entry.name;
+    els.name.classList.remove("empty");
+    els.foot.textContent = `ผู้ขึ้นเวทีคนที่ ${entry.n}`;
+    if (flash){ els.placard.classList.remove("flash"); void els.placard.offsetWidth; els.placard.classList.add("flash"); }
+  }
+
+  function renderRegistry(){
+    if (!history.length){
+      els.tbody.innerHTML = `<tr class="empty-row"><td colspan="3">ยังไม่มีใครขึ้นเวที</td></tr>`;
+      return;
+    }
+    let html = "";
+    for (let i = history.length - 1; i >= 0; i--){
+      const h = history[i];
+      html += `<tr${i === history.length - 1 ? ' class="latest"' : ""}><td class="no">${h.n}</td><td>${esc(h.name)}</td><td class="t">${h.t}</td></tr>`;
+    }
+    els.tbody.innerHTML = html;
+    els.reg.scrollTop = 0;
+  }
+
+  function save(){
+    store.set(K.hist, history);
+    store.set(K.round, [...round]);
+  }
+
+  function draw(){
+    const all = roster();
+    if (!all.length){ els.names.focus(); return; }
+    if (exhausted()){ round.clear(); save(); renderControls(); return; }
+    const p = pool();
+    const name = p[rand(p.length)];
+    round.add(name);
+    const entry = { n: history.length + 1, name, t: clock(new Date()) };
+    history.push(entry);
+    save();
+    renderPlacard(entry, true);
+    renderRegistry();
+    renderControls();
+  }
+
+  els.draw.addEventListener("click", draw);
+  els.nr.addEventListener("change", () => { store.set(K.nr, els.nr.checked); renderControls(); });
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== " " && e.key !== "Enter") return;
+    const t = e.target;
+    if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.tagName === "BUTTON" || t.isContentEditable)) return;
+    if (e.repeat) { e.preventDefault(); return; }
+    e.preventDefault();
+    draw();
+  });
+
+  let saveTimer;
+  els.names.addEventListener("input", () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => store.set(K.names, els.names.value), 250);
+    renderControls();
+  });
+
+  // Copy
+  els.copy.addEventListener("click", async () => {
+    const text = history.map(h => `${h.n}. ${h.name} (${h.t})`).join("\n");
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch(e) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove();
+      } catch(e2) {}
+    }
+    els.copy.textContent = ok ? "คัดลอกแล้ว ✓" : "คัดลอกไม่ได้";
+    setTimeout(() => els.copy.textContent = "คัดลอกรายชื่อ", 1600);
+  });
+
+  // Clear (tap twice to confirm)
+  let armed = null;
+  els.clear.addEventListener("click", () => {
+    if (!history.length && !round.size) return;
+    if (!armed){
+      els.clear.textContent = "แตะอีกครั้งเพื่อยืนยัน";
+      els.clear.classList.add("confirm");
+      armed = setTimeout(disarm, 3000);
+      return;
+    }
+    disarm();
+    history = []; round.clear(); save();
+    renderPlacard(null); renderRegistry(); renderControls();
+  });
+  function disarm(){ clearTimeout(armed); armed = null; els.clear.textContent = "ล้างประวัติ เริ่มรอบใหม่"; els.clear.classList.remove("confirm"); }
+
+  renderPlacard(history[history.length - 1] || null, false);
+  renderRegistry();
+  renderControls();
+})();
+</script>
+</body>
+</html>
