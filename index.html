@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>เวทีสุ่มชื่อ</title>
+<title>เวทีสุ่มชื่อ · กงล้อ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Sarabun",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 48px}
   .display{font-family:"Chonburi",serif;font-weight:400;letter-spacing:.01em}
 
   /* ---------- Stage ---------- */
@@ -24,43 +24,56 @@
   .valance h1{margin:0;font-size:clamp(22px,5.4vw,30px);color:#f3dfb1;text-shadow:0 2px 0 rgba(0,0,0,.35)}
   .valance .status{font-size:clamp(13px,3.4vw,16px);color:#e9c98a}
   .scallop{position:relative;z-index:3;height:22px;margin-top:-1px;
-    background:
-      radial-gradient(circle at 50% 0,#6d0d1c 0 13px,var(--gold) 13px 16px,transparent 16.5px) 0 0/34px 22px repeat-x;}
-  .curtain{position:absolute;top:0;bottom:0;width:13%;z-index:2;
+    background:radial-gradient(circle at 50% 0,#6d0d1c 0 13px,var(--gold) 13px 16px,transparent 16.5px) 0 0/34px 22px repeat-x;}
+  .curtain{position:absolute;top:0;bottom:0;width:10%;z-index:2;
     background:repeating-linear-gradient(90deg,var(--velvet-dk) 0 6px,var(--velvet) 10px 18px,var(--velvet-lt) 22px,var(--velvet) 26px 32px,var(--velvet-dk) 38px);
     box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
-  .curtain.l{left:0;border-bottom-right-radius:60% 12%}
-  .curtain.r{right:0;border-bottom-left-radius:60% 12%}
+  .curtain.l{left:0;border-bottom-right-radius:60% 10%}
+  .curtain.r{right:0;border-bottom-left-radius:60% 10%}
   .curtain::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 80%,rgba(0,0,0,.5))}
-  .spot{position:absolute;left:50%;top:0;width:70%;height:75%;transform:translateX(-50%);z-index:1;pointer-events:none;
-    background:radial-gradient(ellipse at 50% 0%,rgba(255,214,150,.13),transparent 70%)}
-  .stage-inner{position:relative;z-index:2;margin:0 13%;padding:22px 0 0}
+  .spot{position:absolute;left:50%;top:0;width:80%;height:70%;transform:translateX(-50%);z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 0%,rgba(255,214,150,.16),transparent 70%);transition:opacity .4s}
+  .stage.spinning .spot{animation:spotPulse 1.2s ease-in-out infinite}
+  @keyframes spotPulse{50%{opacity:.55}}
+  .stage-inner{position:relative;z-index:2;margin:0 10%;padding:22px 0 0}
 
-  .placard-frame{border:1.5px solid var(--gold-soft);padding:8px;background:#0c0707;margin:0 6px}
-  .placard{background:var(--paper);color:var(--ink);border:5px solid var(--gold);box-shadow:inset 0 0 0 1px #b38d3a,0 10px 30px rgba(0,0,0,.6);padding:20px clamp(16px,6%,40px) 16px}
-  .placard .meta{display:flex;justify-content:space-between;gap:10px;font-size:clamp(12px,3.2vw,15px);color:#3e362e;padding-bottom:12px;border-bottom:1.5px solid #a9a296;font-variant-numeric:tabular-nums}
-  .placard .name{font-family:"Chonburi",serif;font-size:clamp(28px,8vw,48px);line-height:1.3;margin:26px 0 22px;min-height:1.3em;word-break:break-word}
-  .placard .name.empty{color:#9a9184;font-size:clamp(20px,5.5vw,30px)}
-  .placard .foot{font-size:clamp(12px,3.2vw,15px);color:#6b6257;padding-top:12px;border-top:1.5px solid #a9a296}
-  .placard.flash{animation:flash .22s ease-out}
-  @keyframes flash{0%{box-shadow:inset 0 0 0 1px #b38d3a,0 0 0 3px #f6d98c,0 10px 30px rgba(0,0,0,.6)}100%{box-shadow:inset 0 0 0 1px #b38d3a,0 10px 30px rgba(0,0,0,.6)}}
+  /* ---------- Wheel ---------- */
+  .wheel-wrap{position:relative;width:min(100%,460px);aspect-ratio:1;margin:6px auto 0}
+  .wheel-wrap::before{content:"";position:absolute;inset:-6%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,200,110,.18),transparent 65%);pointer-events:none}
+  #wheel{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 14px 26px rgba(0,0,0,.65))}
+  .pointer{position:absolute;left:50%;top:-4%;width:13%;transform-origin:50% 18%;transform:translateX(-50%);z-index:3;
+    filter:drop-shadow(0 4px 4px rgba(0,0,0,.6));transition:transform .09s ease-out}
+  .pointer.tick{transform:translateX(-50%) rotate(-16deg);transition:none}
 
-  .controls{padding:22px 6px 26px}
+  .placard-frame{border:1.5px solid var(--gold-soft);padding:7px;background:#0c0707;margin:22px 4px 0}
+  .placard{background:var(--paper);color:var(--ink);border:5px solid var(--gold);box-shadow:inset 0 0 0 1px #b38d3a,0 10px 30px rgba(0,0,0,.6);padding:16px clamp(14px,6%,36px) 14px;text-align:center}
+  .placard .meta{display:flex;justify-content:space-between;gap:10px;font-size:clamp(12px,3.2vw,15px);color:#3e362e;padding-bottom:10px;border-bottom:1.5px solid #a9a296;font-variant-numeric:tabular-nums}
+  .placard .name{font-family:"Chonburi",serif;font-size:clamp(28px,8vw,46px);line-height:1.3;margin:18px 0 14px;min-height:1.3em;word-break:break-word}
+  .placard .name.empty{color:#9a9184;font-size:clamp(20px,5.5vw,28px)}
+  .placard .name.reveal{animation:reveal .55s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes reveal{0%{transform:scale(.4);opacity:0;letter-spacing:.3em}100%{transform:scale(1);opacity:1;letter-spacing:0}}
+  .placard.glow{animation:glow 1.4s ease-out}
+  @keyframes glow{0%{box-shadow:inset 0 0 0 1px #b38d3a,0 0 0 4px #ffe39a,0 0 50px 10px rgba(255,210,120,.7)}100%{box-shadow:inset 0 0 0 1px #b38d3a,0 10px 30px rgba(0,0,0,.6)}}
+  .placard .foot{font-size:clamp(12px,3.2vw,15px);color:#6b6257;padding-top:10px;border-top:1.5px solid #a9a296}
+
+  .controls{padding:22px 4px 26px;display:flex;flex-direction:column;align-items:center;text-align:center}
   .btn-draw{display:block;width:min(100%,380px);font-family:"Sarabun",sans-serif;font-weight:700;font-size:clamp(22px,6vw,30px);color:#fbe7c4;
     background:linear-gradient(180deg,#b72a3f,#8b1426);border:2px solid var(--gold);padding:14px 20px;cursor:pointer;
     box-shadow:0 4px 0 #4a0710,0 10px 20px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .btn-draw:active{transform:translateY(2px);box-shadow:0 2px 0 #4a0710}
+  .btn-draw:disabled{opacity:.7;cursor:default}
   .btn-draw.reset{background:linear-gradient(180deg,#3a2a12,#22170a);color:#f0d38f}
-  .chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:clamp(15px,4vw,18px);cursor:pointer;user-select:none}
-  .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:6px;background:#2a1d10;border:1.5px solid var(--gold);display:grid;place-items:center;margin:0;cursor:pointer}
+  .opts{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .chk{display:flex;align-items:center;gap:10px;font-size:clamp(15px,4vw,18px);cursor:pointer;user-select:none}
+  .chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:6px;background:#2a1d10;border:1.5px solid var(--gold);display:grid;place-items:center;margin:0;cursor:pointer;flex:none}
   .chk input:checked{background:var(--gold)}
   .chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
-  .remain{color:var(--muted);font-size:clamp(14px,3.8vw,17px);margin-top:6px}
-  .hint{color:var(--muted);font-size:clamp(13px,3.6vw,16px);margin-top:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .remain{color:var(--muted);font-size:clamp(14px,3.8vw,17px);margin-top:8px}
+  .hint{color:var(--muted);font-size:clamp(13px,3.6vw,16px);margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
   kbd{font-family:inherit;font-weight:600;color:var(--text);border:1.5px solid var(--gold-soft);padding:3px 10px;border-radius:3px;background:#120a09}
-  .floor{position:relative;z-index:1;height:100px;border-top:3px solid var(--gold-dim);
-    background:repeating-linear-gradient(90deg,#1e1410 0 120px,#120c09 120px 122px),linear-gradient(180deg,#2a1b12,#0c0705)}
-  .floor{background-blend-mode:multiply}
+  .floor{position:relative;z-index:1;height:80px;border-top:3px solid var(--gold-dim);
+    background:repeating-linear-gradient(90deg,#1e1410 0 120px,#120c09 120px 122px),linear-gradient(180deg,#2a1b12,#0c0705);background-blend-mode:multiply}
 
   /* ---------- Panels ---------- */
   .panel{margin-top:44px;border:1.5px solid var(--gold-dim);background:var(--panel);padding:24px clamp(16px,4.5%,34px) 26px}
@@ -74,6 +87,8 @@
   td.no{font-family:"Chonburi",serif;color:var(--gold);width:22%}
   td.t{color:#cfc5b4}
   tr.latest td{background:#2a1d0e}
+  tr.latest.new td{animation:rowIn .6s ease-out}
+  @keyframes rowIn{0%{background:#6a4a14}100%{background:#2a1d0e}}
   tbody tr:last-child td{border-bottom:none}
   .empty-row td{color:var(--muted);text-align:center!important;padding:28px 10px}
   .row-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
@@ -84,35 +99,52 @@
   textarea{width:100%;min-height:260px;resize:vertical;background:#0e0807;color:var(--text);border:1.5px solid var(--gold-soft);padding:16px 18px;font-family:inherit;font-size:clamp(16px,4.4vw,19px);line-height:1.75;outline:none}
   textarea:focus{border-color:var(--gold)}
   .count{margin-top:10px;color:var(--muted);font-size:clamp(13px,3.6vw,16px)}
+  .alt{margin-top:28px;text-align:center;color:var(--muted);font-size:15px}
+  .alt a{color:var(--gold)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  @media (max-width:420px){ .curtain{width:11%} .stage-inner{margin:0 11%} }
+  #confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+  @media (max-width:420px){ .curtain{width:8%} .stage-inner{margin:0 8%} }
 </style>
 </head>
 <body>
+<canvas id="confetti"></canvas>
 <div class="wrap">
 
-  <section class="stage" aria-label="เวที">
+  <section class="stage" id="stage" aria-label="เวที">
     <div class="valance">
       <h1 class="display">เวทีสุ่มชื่อ</h1>
-      <div class="status">ม่านเปิดแล้ว · สุ่มทีละคน</div>
+      <div class="status" id="status">ม่านเปิดแล้ว · หมุนกงล้อ</div>
     </div>
     <div class="scallop"></div>
     <div class="curtain l"></div><div class="curtain r"></div><div class="spot"></div>
 
     <div class="stage-inner">
+      <div class="wheel-wrap">
+        <svg class="pointer" id="pointer" viewBox="0 0 60 80" aria-hidden="true">
+          <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#f7e2a3"/><stop offset=".5" stop-color="#d8ad4e"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs>
+          <path d="M30 78 L6 22 A26 26 0 1 1 54 22 Z" fill="url(#pg)" stroke="#3a2408" stroke-width="3"/>
+          <circle cx="30" cy="24" r="10" fill="#8e1426" stroke="#3a2408" stroke-width="2"/>
+          <circle cx="27" cy="21" r="3" fill="#ff9aa8" opacity=".7"/>
+        </svg>
+        <canvas id="wheel"></canvas>
+      </div>
+
       <div class="placard-frame">
         <div class="placard" id="placard">
           <div class="meta"><span id="regNo">เลขทะเบียน ----</span><span id="drawTime">ยังไม่ได้สุ่ม</span></div>
           <div class="name empty" id="name" aria-live="polite">รอผู้ขึ้นเวที</div>
-          <div class="foot" id="foot">กดปุ่มด้านล่างเพื่อเปิดตัว</div>
+          <div class="foot" id="foot">กดปุ่มด้านล่างเพื่อหมุนกงล้อ</div>
         </div>
       </div>
 
       <div class="controls">
-        <button class="btn-draw" id="drawBtn" type="button">สุ่มชื่อ</button>
-        <label class="chk"><input type="checkbox" id="noRepeat" checked> ไม่สุ่มซ้ำคนที่ออกไปแล้ว</label>
+        <button class="btn-draw" id="drawBtn" type="button">หมุนกงล้อ</button>
+        <div class="opts">
+          <label class="chk"><input type="checkbox" id="noRepeat" checked> ไม่สุ่มซ้ำคนที่ออกไปแล้ว</label>
+          <label class="chk"><input type="checkbox" id="sound" checked> เปิดเสียง</label>
+        </div>
         <div class="remain" id="remain"></div>
-        <div class="hint">กด <kbd>Space</kbd> หรือ <kbd>Enter</kbd> เพื่อสุ่มได้ทันที</div>
+        <div class="hint">กด <kbd>Space</kbd> หรือ <kbd>Enter</kbd> เพื่อหมุนได้เลย</div>
       </div>
     </div>
     <div class="floor"></div>
@@ -141,163 +173,348 @@
     <div class="count" id="count"></div>
   </section>
 
+  <p class="alt">อยากได้แบบกดแล้วชื่อขึ้นทันที ไม่ต้องหมุน → <a href="instant.html">เวทีสุ่มชื่อแบบทันที</a></p>
 </div>
 
 <script>
 (() => {
   const SAMPLE = ["อรุณี สว่างวงศ์","ธนากร พิมพ์ทอง","กัญญา ศรีสุข","วีระพงษ์ จันทร์เพ็ญ","นภัสวรรณ ดีงาม","ปรเมศวร์ ทองคำ","ชลธิชา บุญมา","พิชัย รัตนโชติ","สดารัตน์ เพชรแก้ว","ณัฐวุฒิ แสงทอง"];
-  const K = {names:"stageDraw.names", hist:"stageDraw.history", round:"stageDraw.round", nr:"stageDraw.noRepeat"};
+  // same keys as the instant page so both share one list & history
+  const K = {names:"stageDraw.names", hist:"stageDraw.history", round:"stageDraw.round", nr:"stageDraw.noRepeat", snd:"stageDraw.sound"};
   const store = {
     get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
     set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
   };
-
   const $ = id => document.getElementById(id);
-  const els = { placard:$("placard"), regNo:$("regNo"), time:$("drawTime"), name:$("name"), foot:$("foot"),
-    draw:$("drawBtn"), nr:$("noRepeat"), remain:$("remain"), tbody:$("tbody"), reg:$("reg"),
-    copy:$("copyBtn"), clear:$("clearBtn"), names:$("names"), count:$("count") };
+  const els = { stage:$("stage"), status:$("status"), placard:$("placard"), regNo:$("regNo"), time:$("drawTime"), name:$("name"), foot:$("foot"),
+    draw:$("drawBtn"), nr:$("noRepeat"), snd:$("sound"), remain:$("remain"), tbody:$("tbody"), reg:$("reg"),
+    copy:$("copyBtn"), clear:$("clearBtn"), names:$("names"), count:$("count"), pointer:$("pointer") };
 
-  let history = store.get(K.hist, []);          // [{n, name, t}]
-  let round = new Set(store.get(K.round, []));  // names drawn this round
+  let history = store.get(K.hist, []);
+  let round = new Set(store.get(K.round, []));
   els.names.value = store.get(K.names, SAMPLE.join("\n"));
   els.nr.checked = store.get(K.nr, true);
+  els.snd.checked = store.get(K.snd, true);
 
+  const TAU = Math.PI * 2;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const roster = () => [...new Set(els.names.value.split("\n").map(s => s.trim()).filter(Boolean))];
   const pad = n => String(n).padStart(4, "0");
   const clock = d => d.toLocaleTimeString("th-TH", {hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false});
   const rand = max => { try{ const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % max; }catch(e){ return Math.floor(Math.random()*max); } };
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const pool = () => { const all = roster(); return els.nr.checked ? all.filter(n => !round.has(n)) : all; };
+  const exhausted = () => els.nr.checked && roster().length > 0 && pool().length === 0;
 
-  function pool(){
-    const all = roster();
-    return els.nr.checked ? all.filter(n => !round.has(n)) : all;
+  /* ================= Sound ================= */
+  let actx = null;
+  function audio(){
+    if (!els.snd.checked) return null;
+    try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); }catch(e){ return null; }
+    return actx;
   }
-  function exhausted(){ return els.nr.checked && roster().length > 0 && pool().length === 0; }
+  function tone(freq, dur, type, vol, when){
+    const a = audio(); if (!a) return;
+    const t = a.currentTime + (when || 0);
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  const tickSound = () => tone(1500, 0.035, "square", 0.035);
+  const winSound = () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.28, "triangle", 0.12, i * 0.09)); tone(1568, 0.6, "sine", 0.06, 0.38); };
 
+  /* ================= Wheel ================= */
+  const cv = $("wheel"), ctx = cv.getContext("2d");
+  let size = 0, dpr = 1, rot = 0, spinning = false, wheelNames = [], highlight = -1, bulbPhase = 0;
+  const PAL = [
+    {bg:"#8e1426", fg:"#f8e6b8"},
+    {bg:"#efe6d2", fg:"#4a0a14"},
+    {bg:"#4f0a16", fg:"#e9c98a"},
+    {bg:"#c9a24a", fg:"#2a0a10"}
+  ];
+  const seg = () => TAU / Math.max(1, wheelNames.length);
+  const idxAt = r => { const n = wheelNames.length; return Math.floor((((-r) % TAU) + TAU) % TAU / seg()) % n; };
+
+  const splitG = (typeof Intl !== "undefined" && Intl.Segmenter) ? (s => Array.from(new Intl.Segmenter("th", {granularity:"grapheme"}).segment(s), x => x.segment)) : (s => Array.from(s));
+  function fit(text, maxW){
+    if (ctx.measureText(text).width <= maxW) return text;
+    const g = splitG(text);
+    while (g.length > 1 && ctx.measureText(g.join("") + "…").width > maxW) g.pop();
+    return g.join("") + "…";
+  }
+
+  function resize(){
+    const r = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    size = r.width;
+    cv.width = Math.round(size * dpr); cv.height = cv.width;
+    draw();
+  }
+
+  function draw(){
+    if (!size) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    const c = size / 2, rimW = size * 0.075, R = c - rimW;
+
+    // outer gold rim
+    let g = ctx.createRadialGradient(c, c, R, c, c, c);
+    g.addColorStop(0, "#6b4a14"); g.addColorStop(.35, "#e6c06a"); g.addColorStop(.7, "#b48a34"); g.addColorStop(1, "#5a3c0e");
+    ctx.beginPath(); ctx.arc(c, c, c - 1, 0, TAU); ctx.fillStyle = g; ctx.fill();
+    ctx.beginPath(); ctx.arc(c, c, R + 1.5, 0, TAU); ctx.fillStyle = "#1c0608"; ctx.fill();
+
+    const n = wheelNames.length;
+    if (!n){
+      ctx.beginPath(); ctx.arc(c, c, R, 0, TAU); ctx.fillStyle = "#1a0e0c"; ctx.fill();
+      ctx.fillStyle = "#a69a87"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = `600 ${Math.round(size * 0.045)}px Sarabun, sans-serif`;
+      ctx.fillText("ใส่รายชื่อหลังเวทีก่อน", c, c + R * 0.45);
+    } else {
+      const s = seg();
+      const fs = Math.max(9, Math.min(s * R * 0.4, R * 0.105, 26));
+      ctx.font = `700 ${fs}px Sarabun, sans-serif`;
+      for (let i = 0; i < n; i++){
+        const a0 = rot + i * s - Math.PI / 2, a1 = a0 + s;
+        let p = PAL[i % 4];
+        if (n > 1 && i === n - 1 && i % 4 === 0) p = PAL[2];
+        ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, R, a0, a1); ctx.closePath();
+        ctx.fillStyle = p.bg; ctx.fill();
+        if (i === highlight){ ctx.fillStyle = "rgba(255,236,170,.42)"; ctx.fill(); }
+        ctx.strokeStyle = "rgba(201,162,74,.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+
+        ctx.save();
+        ctx.translate(c, c); ctx.rotate(a0 + s / 2);
+        ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillStyle = i === highlight ? "#1b0a00" : p.fg;
+        const maxW = R * 0.7, tw = ctx.measureText(wheelNames[i]).width;
+        if (tw > maxW) ctx.font = `700 ${Math.max(fs * 0.68, fs * maxW / tw)}px Sarabun, sans-serif`;
+        ctx.fillText(fit(wheelNames[i], maxW), R - fs * 0.7, 0);
+        ctx.font = `700 ${fs}px Sarabun, sans-serif`;
+        ctx.restore();
+      }
+      // soft inner shading
+      g = ctx.createRadialGradient(c, c, R * 0.2, c, c, R);
+      g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.85, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.35)");
+      ctx.beginPath(); ctx.arc(c, c, R, 0, TAU); ctx.fillStyle = g; ctx.fill();
+    }
+
+    // marquee bulbs
+    const nb = Math.max(18, Math.round(size / 20));
+    const step = spinning ? Math.floor(bulbPhase) : Math.floor(bulbPhase / 4);
+    for (let j = 0; j < nb; j++){
+      const a = j / nb * TAU, x = c + Math.cos(a) * (c - rimW / 2), y = c + Math.sin(a) * (c - rimW / 2);
+      const lit = spinning ? (j + step) % 2 === 0 : (j + step) % 3 !== 0;
+      ctx.beginPath(); ctx.arc(x, y, rimW * 0.2, 0, TAU);
+      if (lit){ ctx.shadowColor = "#ffd56a"; ctx.shadowBlur = rimW * 0.6; ctx.fillStyle = "#fff4cc"; }
+      else { ctx.shadowBlur = 0; ctx.fillStyle = "#6e5020"; }
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+
+    // hub
+    const hr = R * 0.17;
+    g = ctx.createRadialGradient(c - hr * .3, c - hr * .3, hr * .1, c, c, hr);
+    g.addColorStop(0, "#fbe9b5"); g.addColorStop(.6, "#c9a24a"); g.addColorStop(1, "#6b4a14");
+    ctx.beginPath(); ctx.arc(c, c, hr, 0, TAU); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "#3a2408"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(c, c, hr * 0.62, 0, TAU); ctx.fillStyle = "#8e1426"; ctx.fill();
+    star(c, c, hr * 0.42, hr * 0.18, "#f3d58a");
+  }
+  function star(x, y, ro, ri, col){
+    ctx.beginPath();
+    for (let k = 0; k < 10; k++){
+      const r = k % 2 ? ri : ro, a = -Math.PI / 2 + k * Math.PI / 5;
+      ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+    }
+    ctx.closePath(); ctx.fillStyle = col; ctx.fill();
+  }
+
+  function syncWheel(){ if (spinning) return; wheelNames = pool(); highlight = -1; draw(); }
+
+  // idle twinkle
+  setInterval(() => { if (!spinning){ bulbPhase += 1; draw(); } }, 160);
+
+  /* ================= Confetti ================= */
+  const cf = $("confetti"), cfx = cf.getContext("2d");
+  let parts = [], cfRunning = false;
+  function confetti(){
+    if (reduced) return;
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    cf.width = innerWidth * d; cf.height = innerHeight * d; cfx.setTransform(d, 0, 0, d, 0, 0);
+    const r = $("placard").getBoundingClientRect();
+    const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+    const cols = ["#c9a24a", "#f3d58a", "#8e1426", "#efe9dd", "#b8263b", "#fff4cc"];
+    for (let i = 0; i < 160; i++){
+      const a = Math.random() * TAU, sp = 4 + Math.random() * 9;
+      parts.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 6, w: 5 + Math.random() * 7, h: 8 + Math.random() * 10,
+        r: Math.random() * TAU, vr: (Math.random() - .5) * .4, c: cols[i % cols.length], life: 0, max: 90 + Math.random() * 70 });
+    }
+    if (!cfRunning){ cfRunning = true; requestAnimationFrame(cfLoop); }
+  }
+  function cfLoop(){
+    cfx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life < p.max && p.y < innerHeight + 40);
+    for (const p of parts){
+      p.life++; p.vy += 0.28; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      cfx.save(); cfx.globalAlpha = Math.max(0, 1 - p.life / p.max);
+      cfx.translate(p.x, p.y); cfx.rotate(p.r); cfx.scale(1, Math.cos(p.life * 0.18));
+      cfx.fillStyle = p.c; cfx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cfx.restore();
+    }
+    if (parts.length) requestAnimationFrame(cfLoop); else { cfRunning = false; cfx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  /* ================= UI ================= */
   function renderControls(){
     const all = roster();
-    if (els.nr.checked){
-      const left = all.filter(n => !round.has(n)).length;
-      els.remain.textContent = `เหลือ ${left} จาก ${all.length} คน`;
-    } else {
-      els.remain.textContent = `สุ่มจากทั้งหมด ${all.length} คน (ซ้ำได้)`;
-    }
-    if (all.length === 0){
-      els.draw.textContent = "ใส่รายชื่อหลังเวทีก่อน";
-      els.draw.classList.remove("reset");
-    } else if (exhausted()){
-      els.draw.textContent = "เริ่มรอบใหม่";
-      els.draw.classList.add("reset");
-    } else {
-      els.draw.textContent = "สุ่มชื่อ";
-      els.draw.classList.remove("reset");
-    }
+    els.remain.textContent = els.nr.checked
+      ? `เหลือ ${all.filter(n => !round.has(n)).length} จาก ${all.length} คน`
+      : `สุ่มจากทั้งหมด ${all.length} คน (ซ้ำได้)`;
+    els.draw.classList.remove("reset");
+    if (spinning) els.draw.textContent = "กำลังหมุน…";
+    else if (!all.length) els.draw.textContent = "ใส่รายชื่อหลังเวทีก่อน";
+    else if (exhausted()){ els.draw.textContent = "เริ่มรอบใหม่"; els.draw.classList.add("reset"); }
+    else els.draw.textContent = "หมุนกงล้อ";
+    els.draw.disabled = spinning;
+    els.clear.disabled = spinning;
+    els.copy.disabled = !history.length;
     els.count.textContent = `ทั้งหมด ${all.length} รายชื่อ · บันทึกในเบราว์เซอร์นี้อัตโนมัติ`;
-    document.title = history.length ? `(${history.length}) เวทีสุ่มชื่อ` : "เวทีสุ่มชื่อ";
-    els.copy.disabled = history.length === 0;
+    document.title = history.length ? `(${history.length}) เวทีสุ่มชื่อ · กงล้อ` : "เวทีสุ่มชื่อ · กงล้อ";
   }
 
-  function renderPlacard(entry, flash){
+  function renderPlacard(entry, reveal){
+    els.name.classList.remove("reveal");
     if (!entry){
-      els.regNo.textContent = "เลขทะเบียน ----";
-      els.time.textContent = "ยังไม่ได้สุ่ม";
-      els.name.textContent = "รอผู้ขึ้นเวที";
-      els.name.classList.add("empty");
-      els.foot.textContent = "กดปุ่มด้านล่างเพื่อเปิดตัว";
+      els.regNo.textContent = "เลขทะเบียน ----"; els.time.textContent = "ยังไม่ได้สุ่ม";
+      els.name.textContent = "รอผู้ขึ้นเวที"; els.name.classList.add("empty");
+      els.foot.textContent = "กดปุ่มด้านล่างเพื่อหมุนกงล้อ";
       return;
     }
     els.regNo.textContent = `เลขทะเบียน ${pad(entry.n)}`;
     els.time.textContent = `สุ่มได้เมื่อ ${entry.t}`;
-    els.name.textContent = entry.name;
-    els.name.classList.remove("empty");
+    els.name.textContent = entry.name; els.name.classList.remove("empty");
     els.foot.textContent = `ผู้ขึ้นเวทีคนที่ ${entry.n}`;
-    if (flash){ els.placard.classList.remove("flash"); void els.placard.offsetWidth; els.placard.classList.add("flash"); }
+    if (reveal){
+      void els.name.offsetWidth; els.name.classList.add("reveal");
+      els.placard.classList.remove("glow"); void els.placard.offsetWidth; els.placard.classList.add("glow");
+    }
   }
 
-  function renderRegistry(){
-    if (!history.length){
-      els.tbody.innerHTML = `<tr class="empty-row"><td colspan="3">ยังไม่มีใครขึ้นเวที</td></tr>`;
-      return;
-    }
+  function renderRegistry(fresh){
+    if (!history.length){ els.tbody.innerHTML = `<tr class="empty-row"><td colspan="3">ยังไม่มีใครขึ้นเวที</td></tr>`; return; }
     let html = "";
     for (let i = history.length - 1; i >= 0; i--){
-      const h = history[i];
-      html += `<tr${i === history.length - 1 ? ' class="latest"' : ""}><td class="no">${h.n}</td><td>${esc(h.name)}</td><td class="t">${h.t}</td></tr>`;
+      const h = history[i], last = i === history.length - 1;
+      html += `<tr${last ? ` class="latest${fresh ? " new" : ""}"` : ""}><td class="no">${h.n}</td><td>${esc(h.name)}</td><td class="t">${h.t}</td></tr>`;
     }
-    els.tbody.innerHTML = html;
-    els.reg.scrollTop = 0;
+    els.tbody.innerHTML = html; els.reg.scrollTop = 0;
   }
 
-  function save(){
-    store.set(K.hist, history);
-    store.set(K.round, [...round]);
+  const save = () => { store.set(K.hist, history); store.set(K.round, [...round]); };
+
+  /* ================= Spin ================= */
+  function spin(){
+    if (spinning) return;
+    if (!roster().length){ els.names.focus(); return; }
+    if (exhausted()){ round.clear(); save(); syncWheel(); renderControls(); return; }
+
+    wheelNames = pool(); highlight = -1;
+    const n = wheelNames.length, s = seg();
+    const w = rand(n);
+    const f = 0.18 + Math.random() * 0.64;               // land somewhere inside the slice, not on a line
+    const target = -(w + f) * s;
+    let delta = (((target - rot) % TAU) + TAU) % TAU;
+    delta += TAU * (reduced ? 1 : 5 + rand(3));
+    const dur = reduced ? 900 : 4300 + Math.random() * 1200;
+    const rot0 = rot, t0 = performance.now();
+    let last = idxAt(rot);
+
+    spinning = true; audio();
+    els.stage.classList.add("spinning");
+    els.status.textContent = "กงล้อกำลังหมุน…";
+    els.regNo.textContent = `เลขทะเบียน ${pad(history.length + 1)}`;
+    els.time.textContent = "กำลังหมุน";
+    els.name.classList.remove("reveal"); els.name.classList.add("empty"); els.name.textContent = "ใครจะได้ขึ้นเวที…";
+    els.foot.textContent = `ผู้ขึ้นเวทีคนที่ ${history.length + 1}`;
+    renderControls();
+
+    const frame = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - t, 4);
+      rot = rot0 + delta * e;
+      bulbPhase = now / 85;
+      const i = idxAt(rot);
+      if (i !== last){
+        last = i; tickSound();
+        els.pointer.classList.add("tick"); requestAnimationFrame(() => els.pointer.classList.remove("tick"));
+      }
+      draw();
+      if (t < 1) requestAnimationFrame(frame); else finish(w);
+    };
+    requestAnimationFrame(frame);
   }
 
-  function draw(){
-    const all = roster();
-    if (!all.length){ els.names.focus(); return; }
-    if (exhausted()){ round.clear(); save(); renderControls(); return; }
-    const p = pool();
-    const name = p[rand(p.length)];
+  function finish(w){
+    rot = ((rot % TAU) + TAU) % TAU;
+    spinning = false; highlight = w;
+    const name = wheelNames[w];
     round.add(name);
     const entry = { n: history.length + 1, name, t: clock(new Date()) };
-    history.push(entry);
-    save();
-    renderPlacard(entry, true);
-    renderRegistry();
-    renderControls();
+    history.push(entry); save();
+    els.stage.classList.remove("spinning");
+    els.status.textContent = "ม่านเปิดแล้ว · หมุนกงล้อ";
+    draw(); renderPlacard(entry, true); renderRegistry(true); renderControls();
+    winSound(); confetti();
   }
 
-  els.draw.addEventListener("click", draw);
-  els.nr.addEventListener("change", () => { store.set(K.nr, els.nr.checked); renderControls(); });
-
+  /* ================= Events ================= */
+  els.draw.addEventListener("click", spin);
+  els.nr.addEventListener("change", () => { store.set(K.nr, els.nr.checked); syncWheel(); renderControls(); });
+  els.snd.addEventListener("change", () => store.set(K.snd, els.snd.checked));
   document.addEventListener("keydown", e => {
     if (e.key !== " " && e.key !== "Enter") return;
     const t = e.target;
     if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.tagName === "BUTTON" || t.isContentEditable)) return;
-    if (e.repeat) { e.preventDefault(); return; }
     e.preventDefault();
-    draw();
+    if (!e.repeat) spin();
   });
 
   let saveTimer;
   els.names.addEventListener("input", () => {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => store.set(K.names, els.names.value), 250);
-    renderControls();
+    syncWheel(); renderControls();
   });
 
-  // Copy
   els.copy.addEventListener("click", async () => {
     const text = history.map(h => `${h.n}. ${h.name} (${h.t})`).join("\n");
     let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch(e) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove();
-      } catch(e2) {}
+      try { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch(e2) {}
     }
     els.copy.textContent = ok ? "คัดลอกแล้ว ✓" : "คัดลอกไม่ได้";
     setTimeout(() => els.copy.textContent = "คัดลอกรายชื่อ", 1600);
   });
 
-  // Clear (tap twice to confirm)
   let armed = null;
   els.clear.addEventListener("click", () => {
-    if (!history.length && !round.size) return;
+    if (spinning || (!history.length && !round.size)) return;
     if (!armed){
-      els.clear.textContent = "แตะอีกครั้งเพื่อยืนยัน";
-      els.clear.classList.add("confirm");
-      armed = setTimeout(disarm, 3000);
-      return;
+      els.clear.textContent = "แตะอีกครั้งเพื่อยืนยัน"; els.clear.classList.add("confirm");
+      armed = setTimeout(disarm, 3000); return;
     }
     disarm();
     history = []; round.clear(); save();
-    renderPlacard(null); renderRegistry(); renderControls();
+    renderPlacard(null); renderRegistry(); syncWheel(); renderControls();
   });
   function disarm(){ clearTimeout(armed); armed = null; els.clear.textContent = "ล้างประวัติ เริ่มรอบใหม่"; els.clear.classList.remove("confirm"); }
 
+  addEventListener("resize", resize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+  wheelNames = pool();
+  resize();
   renderPlacard(history[history.length - 1] || null, false);
   renderRegistry();
   renderControls();
